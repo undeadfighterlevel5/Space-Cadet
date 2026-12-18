@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Cadet · Tour de Games · Stop 3 · Fairchild Channel F</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;padding:18px 12px 32px;display:grid;place-items:start center;
+ background:radial-gradient(ellipse at 50% 0%,#2e2620 0%,#15110e 60%,#0c0a08 100%);color:#e9e2d4;
+ font:14px/1.45 Georgia,'Times New Roman',serif}
+main{width:min(100%,880px)}
+.tv{position:relative;padding:22px 22px 14px;border-radius:18px;
+ background:linear-gradient(180deg,#3b322b 0%,#2a231e 55%,#1d1814 100%);
+ box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.4)}
+.bezel{padding:14px;border-radius:26px;background:#0d0d0d;
+ box-shadow:inset 0 0 0 2px #050505,inset 0 6px 18px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06)}
+.screen{position:relative;aspect-ratio:102/58;border-radius:10px;overflow:hidden;background:#000}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.badge{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 6px;
+ color:#bfae96;font:bold 11px/1 'Courier New',monospace;letter-spacing:3px}
+.badge .led{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 6px 2px rgba(255,60,60,.6)}
+.console{display:flex;gap:10px;justify-content:center;margin:14px 0 0}
+.console button{min-width:112px;padding:9px 14px;border-radius:5px;cursor:pointer;
+ background:linear-gradient(180deg,#d9d4ca,#a9a397);color:#1d1a16;border:1px solid #6d675c;
+ font:bold 12px 'Courier New',monospace;letter-spacing:2px;box-shadow:0 3px 0 #4f4a42,0 5px 10px rgba(0,0,0,.4)}
+.console button:active,.console button.on{transform:translateY(2px);box-shadow:0 1px 0 #4f4a42,0 2px 4px rgba(0,0,0,.4)}
+.console button.on{background:linear-gradient(180deg,#f1d98a,#c9a94a)}
+.console button:focus-visible{outline:2px dashed #f1d98a;outline-offset:3px}
+.manual{position:relative;margin:22px auto 0;width:min(100%,820px);padding:26px 30px 28px;color:#2d2418;
+ background:
+  linear-gradient(90deg,rgba(120,90,40,.05) 1px,transparent 1px) 0 0/22px 22px,
+  radial-gradient(ellipse at 20% 10%,#fbf5e4 0%,#f1e6c9 70%,#e7d8b4 100%);
+ border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.55),0 2px 0 #cdbb92;
+ transform:rotate(-.35deg)}
+.manual::before{content:"";position:absolute;top:-9px;left:50%;width:120px;height:22px;margin-left:-60px;
+ background:rgba(255,248,220,.55);border:1px solid rgba(160,140,100,.25);transform:rotate(1.5deg)}
+.manual h1{margin:0;text-align:center;font:bold 26px/1 'Courier New',monospace;letter-spacing:6px;color:#8a1f12}
+.manual .sub{margin:6px 0 16px;text-align:center;font:12px 'Courier New',monospace;letter-spacing:2px;color:#6b5a40;
+ border-bottom:2px double #b8a47a;padding-bottom:12px}
+.manual h2{margin:14px 0 4px;font:bold 13px 'Courier New',monospace;letter-spacing:2px;color:#8a1f12;text-transform:uppercase}
+.manual p,.manual li{margin:0 0 6px}
+.manual ul{margin:0;padding-left:18px}
+.manual .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.manual kbd{display:inline-block;min-width:1.6em;padding:0 5px;border:1px solid #8c7b5c;border-bottom-width:2px;
+ border-radius:3px;background:#fffaf0;font:bold 12px 'Courier New',monospace;text-align:center}
+.manual .foot{margin-top:14px;padding-top:10px;border-top:1px dashed #b8a47a;text-align:center;
+ font:11px 'Courier New',monospace;color:#7a6a4e;letter-spacing:1px}
+@media (max-width:640px){.manual .cols{grid-template-columns:1fr}.manual{padding:22px 18px;transform:none}.tv{padding:14px 12px 10px}}
+</style>
+</head>
+<body>
+<main>
+<div class="tv">
+ <div class="bezel">
+  <div class="screen">
+   <canvas id="screen" width="102" height="58" aria-label="Space Cadet game screen"></canvas>
+  </div>
+ </div>
+ <div class="badge"><span>VIDEOCART</span><span class="led" aria-hidden="true"></span><span>CHANNEL F</span></div>
+</div>
+<div class="console">
+ <button type="button" id="btnReset">RESET (R)</button>
+ <button type="button" id="btnHold" aria-pressed="false">HOLD (P)</button>
+</div>
+
+<article class="manual">
+ <h1>SPACE CADET</h1>
+ <div class="sub">VIDEOCART INSTRUCTIONS · 1 PLAYER · 20 LEVELS</div>
+ <div class="cols">
+  <section>
+   <h2>Get Ready</h2>
+   <p>On the title screen, twist <kbd>Q</kbd> / <kbd>E</kbd> to pick your starting level, then push <kbd>Space</kbd> to launch.</p>
+   <h2>Flying</h2>
+   <ul>
+    <li><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> move your ship.</li>
+    <li><kbd>Space</kbd> fires straight ahead. One volley on screen at a time.</li>
+    <li>Asteroids block your shots. Enemy fire flies right through them.</li>
+   </ul>
+   <h2>Fast Run</h2>
+   <p>Fly to the middle of the screen and keep holding <kbd>→</kbd> to rush ahead. Letting go or getting hit ends the run.</p>
+   <ul>
+    <li><b>2 ships</b> in one run: extra life (up to 4).</li>
+    <li>At 4 lives, <b>3 ships</b> in one run widens your volley: 1 → 3 → 5 → 7 shots. Each hit costs you one step.</li>
+    <li>At 7 shots, 3 ships in a run scores 500.</li>
+   </ul>
+  </section>
+  <section>
+   <h2>Rocket</h2>
+   <p>Pull <kbd>Shift</kbd> to launch. Time nearly stops. The rocket flies slowly forward. Use <kbd>↑</kbd> <kbd>↓</kbd> to fire its side thrusters, and thrust the other way to stop the drift. Three per level. Rockets fired during a fast run count toward the run.</p>
+   <h2>The Enemy</h2>
+   <ul>
+    <li><b style="color:#b3261e">Red</b> ships go down in 1 hit.</li>
+    <li>From level 6, <b>gray-winged</b> ships take 2 hits.</li>
+    <li>From level 13, <b>all-gray</b> ships take 3 hits.</li>
+    <li>Ships lose their gray armor as you hit them. Every shot that connects counts, and so does a nearby explosion.</li>
+    <li>When your volley reaches 5 shots, enemies start firing <b>homing missiles</b>. Your shots can't stop them, so keep moving. A rocket can.</li>
+   </ul>
+   <h2>Chain Reactions</h2>
+   <p>Anything that explodes hits whatever is right beside it. Chained kills score extra.</p>
+   <h2>Hold &amp; Reset</h2>
+   <p><kbd>P</kbd> holds the game. <kbd>R</kbd> resets the console.</p>
+  </section>
+ </div>
+ <div class="foot">TOUR DE GAMES · STOP 3 · FAIRCHILD CHANNEL F (1976)</div>
+</article>
+</main>
+<script>
+'use strict';
+/* ============================================================================
+   CHANNEL F DEV KIT
+   LIMITS
+   - Screen: 102 x 58 pixels, 8-color palette, max 4 colors in any one row.
+   - Moving objects: max 8 on screen. Max 1 player shot at a time.
+   - Memory: 64 bytes. Every moving object costs 4 bytes. Declared variables
+     cost 1 byte (0-255) or 2 bytes (0-65535) and wrap around like real bytes.
+   - CPU budget: 400 per frame. Each moving object costs 15 plus 1 per pixel
+     drawn on the moving layer. Over budget, the whole game slows down.
+   - Sound: one tone at a time, tone 1 = 500 Hz, 2 = 1 kHz, 3 = 1.5 kHz.
+     play() strings tones together into a tune; any new sound cuts off the last one.
+   The object, shot, and CPU-budget numbers are design rules for this tour, not hardware specs.
+   ========================================================================== */
+const CF=(()=>{
+ const W=102,H=58;
+ const PALETTE=['#000000','#fcfcfc','#ff3153','#02cc5d','#4b3ff3','#a0a0a0','#91ffa6','#ceceff']; // approximate
+ const LIMITS={colorsPerRow:4,objects:8,playerShots:1,ram:64,bytesPerObject:4,cpuBudget:400,costPerObject:15};
+ const bg=new Uint8Array(W*H), fg=new Uint8Array(W*H).fill(255);
+ let layer='fg', writes=0, badRows=[];
+ const messages=[];
+ function warn(msg){ if(!messages.includes(msg)){messages.push(msg);if(messages.length>4)messages.shift();console.warn('[Channel F] '+msg);} }
+
+ function pset(x,y,c){
+  x=Math.floor(x);y=Math.floor(y);c=Math.floor(c);
+  if(!(x>=0&&y>=0&&x<W&&y<H))return;
+  if(!(c>=0&&c<=7)){warn('Color '+c+' is not in the palette (0-7)');return;}
+  if(layer==='bg'){bg[y*W+x]=c;return;}
+  writes++; fg[y*W+x]=c;
+ }
+ function rect(x,y,w,h,c){x=Math.round(x);y=Math.round(y);for(let j=0;j<h;j++)for(let i=0;i<w;i++)pset(x+i,y+j,c);}
+ function shape(x,y,rows,c){x=Math.round(x);y=Math.round(y);rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='1')pset(x+i,y+j,c);});}
+ const FONT={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001',
+  '5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',
+  '-':'000000111000000',':':'000010000010000',' ':'000000000000000','>':'100010001010100','+':'000010111010000','!':'010010010000010',
+  A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',
+  G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',
+  M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101110011',R:'110101110101101',
+  S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',
+  Y:'101101010010010',Z:'111001010100111'};
+ function text(str,x,y,c,s=1){
+  [...String(str).toUpperCase()].forEach((ch,n)=>{const g=FONT[ch];if(!g){warn('No font glyph for "'+ch+'"');return;}
+   for(let i=0;i<15;i++)if(g[i]==='1')rect(x+(n*4+i%3)*s,y+Math.floor(i/3)*s,s,s,c);});
+ }
+ const textWidth=(str,s=1)=>(String(str).length*4-1)*s;
+ function drawBackground(fn){bg.fill(0);layer='bg';try{fn();}finally{layer='fg';}}
+
+ const objects=[];
+ function spawn(o){
+  if(objects.length>=LIMITS.objects){warn('Object limit: only '+LIMITS.objects+' moving objects');return null;}
+  if(o&&o.playerShot&&objects.filter(q=>q.playerShot).length>=LIMITS.playerShots)return null;
+  const obj={x:0,y:0,w:1,h:1,dx:0,dy:0,color:1,playerShot:false,hidden:false,...o};
+  if(obj.shape){obj.h=obj.shape.length;obj.w=Math.max(...obj.shape.map(r=>r.length));}
+  objects.push(obj);
+  if(ramUsed()>LIMITS.ram)warn('Out of memory: '+ramUsed()+' of '+LIMITS.ram+' bytes');
+  return obj;
+ }
+ function remove(o){const i=objects.indexOf(o);if(i>=0)objects.splice(i,1);}
+ function hit(a,b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;}
+
+ let decl={}, declBytes=0; const store={};
+ function declare(spec){
+  decl={};declBytes=0;for(const k in store)delete store[k];
+  for(const [k,b] of Object.entries(spec||{})){
+   if(b!==1&&b!==2){warn('"'+k+'" must be 1 or 2 bytes');continue;}
+   decl[k]=b;declBytes+=b;store[k]=0;
+  }
+  if(ramUsed()>LIMITS.ram)warn('Out of memory: '+ramUsed()+' of '+LIMITS.ram+' bytes');
+ }
+ const mem=new Proxy(store,{
+  set(t,k,v){
+   if(!(k in decl)){warn('"'+String(k)+'" was not declared with cf.declare');return true;}
+   const max=decl[k]===1?256:65536, n=Math.trunc(Number(v))||0;
+   t[k]=((n%max)+max)%max; return true;
+  },
+  get(t,k){return t[k];}
+ });
+ const ramUsed=()=>declBytes+objects.length*LIMITS.bytesPerObject;
+
+ // ---- Sound: one tone at a time. play([[tone,ms],...]) makes a tune; tone 0 = rest.
+ let ac=null, voices=[];
+ function unlockAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!ac)ac=new A();ac?.resume?.();}catch(_){}}
+ function hush(){for(const v of voices){try{v.stop();}catch(_){}}voices=[];}
+ function play(seq){
+  if(!ac||ac.state!=='running')return;
+  hush();
+  let t=ac.currentTime;
+  for(const [tone,ms] of seq){
+   const d=Math.max(10,Math.min(2000,ms))/1000, hz=[0,500,1000,1500][tone];
+   if(hz){
+    const g=ac.createGain(), o=ac.createOscillator();
+    o.type='square';o.frequency.value=hz;g.gain.value=0.05;
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d*0.92);voices.push(o);
+   }
+   t+=d;
+  }
+ }
+ function beep(tone,ms=80){
+  if(![1,2,3].includes(tone)){warn('Beep tone must be 1, 2, or 3');return;}
+  play([[tone,ms]]);
+ }
+
+ const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyQ:'twistL',KeyE:'twistR',Space:'push',ShiftLeft:'pull',ShiftRight:'pull'};
+ const input={held:{},pressed:{}};
+ for(const k of Object.values(KEYS)){input.held[k]=false;input.pressed[k]=false;}
+
+ function beginFrame(){fg.fill(255);writes=0;}
+ function endFrame(img){
+  for(const o of objects){
+   if(o.hidden)continue;
+   if(o.paint)o.paint(o);
+   else if(o.shape)shape(o.x,o.y,o.shape,o.color);
+   else rect(o.x,o.y,o.w,o.h,o.color);
+  }
+  badRows=[];
+  for(let y=0;y<H;y++){
+   const seen=new Set();
+   for(let x=0;x<W;x++){
+    const i=y*W+x, c=fg[i]!==255?fg[i]:bg[i];
+    seen.add(c);
+    if(img){const h=PALETTE[c];img.data[i*4]=parseInt(h.slice(1,3),16);img.data[i*4+1]=parseInt(h.slice(3,5),16);img.data[i*4+2]=parseInt(h.slice(5,7),16);img.data[i*4+3]=255;}
+   }
+   if(seen.size>LIMITS.colorsPerRow)badRows.push(y);
+  }
+ }
+ const load=()=>objects.length*LIMITS.costPerObject+writes;
+ const speed=()=>Math.min(1,LIMITS.cpuBudget/Math.max(1,load()));
+ const stats=()=>({objects:objects.length,shots:objects.filter(o=>o.playerShot).length,ram:ramUsed(),load:load(),speed:speed(),badRows:badRows.slice(),messages:messages.slice()});
+ function resetKit(){objects.length=0;declare({});bg.fill(0);messages.length=0;}
+
+ return {W,H,LIMITS,PALETTE,pset,rect,shape,text,textWidth,drawBackground,spawn,remove,hit,objects,declare,mem,beep,play,input,KEYS,
+  unlockAudio,beginFrame,endFrame,stats,speed,resetKit,warn};
+})();
+
+/* ============================================================================
+   GAME: Space Cadet (20 levels)
+   Colors: HUD rows use black, white, green. Playfield rows use black, gray, red, green.
+   ========================================================================== */
+const SHIP =['11000','01100','11111','01100','11000'];
+const ENEMY=['00011','00110','11111','00110','00011'];
+const E_WINGS=['00011','00110','','00110','00011'];
+const E_NOSE =['','','10000'];
+const E_HULL =['','','01111'];
+const LIFE =['100','111','100'];
+const NOSE=2;
+const ROCKS=[
+ [['010','111','010'],0.65,1,5],
+ [['01110','11111','11111','01110'],0.55,2,10],
+ [['0011100','0111110','1111111','1111111','0111110','0011100'],0.45,3,20]];
+const BIG  =['00011111000','00111111100','01111111110','11111111111','11111111111','11111111111','01111111110','00111111100','00011111000'];
+const TOP=8, BOTTOM=56;
+const HALF=51;
+const HOLD_MIN=64, HOLD_MAX=92;
+const MAX_ROCKS=3, MAX_HOSTILE=4;
+const ROCKET_DX=0.6;
+const THRUST=0.04, ROCKET_DY=1.2;
+const FUEL=200;
+const LEVELS=20;
+const BASE=2.0;
+const BOOST_MAX=100;
+const SLOW=0.03;
+const SUB=3;
+const LIFE_KILLS=2;
+const SPREAD_KILLS=3;
+const MAX_LIVES=4;
+const BONUS_LOCK=90;
+const DEATH_SLOW=0.10;
+const SPREAD_MAX=3, SPREAD_DY=3, SPREAD_DX=2;
+const MISSILE_CHANCE=[0,0,0.5,0.8];
+const MISSILE_SPEED=0.7;
+const MISSILE_TURN=0.025, MISSILE_DY=0.55;
+const FX_SLOTS=3;
+const FX_DUR=18*64, CHAIN_T=6*64;
+const CHAIN_GAP=5;
+const STARS=[[7,12,3],[23,47,2],[41,20,3],[58,35,2],[76,15,3],[93,50,2],[15,30,1],[67,52,1]];
+
+// ---- Tunes (three tones only, like the real console). [tone, ms]; tone 0 = rest.
+const TUNE_CLEAR=[[1,90],[2,90],[3,90],[0,50],[2,90],[3,300]];                         // level-clear victory chime
+const TUNE_RIP=[[1,420],[0,60],[1,320],[0,30],[1,110],[0,20],[1,520],[0,70],             // game over: funeral march
+ [2,320],[0,30],[1,110],[0,20],[1,320],[0,30],[1,110],[0,20],[1,800]];
+const TUNE_DOCK=[[2,80],[3,80],[2,80],[3,240]];                                        // docking clamp
+const TUNE_GRAD=[[1,140],[1,140],[1,140],[2,420],[0,80],[2,140],[3,140],[2,140],[3,700]]; // level 20 fanfare
+
+// ---- Mothership for the ending. Open bay on the left; your ship docks at (+3,+4).
+const MOTHER=['00000000111111111100000','00000111111111111111100','00011111111111111111110','00111111111111111111111',
+ '00000001111111111111111','00000000011111111111111','00000000011111111111111','00000000011111111111111',
+ '00000001111111111111111','00111111111111111111111','00011111111111111111110','00000111111111111111100','00000000111111111100000'];
+const MOTHER_SHUT=MOTHER.map((r,j)=>j>=4&&j<=8?'00'+'1'.repeat(r.length-2):r);  // bay door closed
+const MY=22;
+const W_ARRIVE=120, W_DOCK=250, W_LEAVE=320, W_GONE=430, W_PUSH=500; // ending timeline, frames
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+
+function levelParams(n){
+ const k=(n-1)/(LEVELS-1);
+ return {
+  speed:1+0.8*k, spacing:2.2-1.0*k, waves:12+n, enemyShare:0.3+0.3*k, maxEnemies:n<8?2:3,
+  aimErr:12-9*k, lead:0.3+0.65*k, trap:0.10+0.35*k, cool:75-40*k, shotSpeed:1.0+0.6*k,
+  track:0.3+0.4*k, window:6-3*k,
+  armor2:n<6?0:Math.min(0.45,0.20+0.04*(n-6)),
+  armor3:n<13?0:Math.min(0.45,0.15+0.05*(n-13)),
+  bigHp:6+Math.floor(n/2)
+ };
+}
+function levelWaves(n){
+ const P=levelParams(n); let seed=n*7919+13;
+ const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+ const out=[];
+ for(let k=0;k<P.waves;k++){
+  const t=1.5+k*P.spacing;
+  const kind=(n%5===0&&k===P.waves-4)?'big':rnd()<P.enemyShare?'enemy':'rock';
+  out.push([t,kind,Math.round(TOP+3+rnd()*(BOTTOM-TOP-12))]);
+ }
+ return out;
+}
+const STATE={title:0,play:1,over:2,clear:3,intro:4,win:5,dying:6};
+const FX_ROCK=0, FX_ENEMY=1, FX_PLAYER=2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const isHostile=o=>o.kind==='rock'||o.kind==='enemy';
+function pellet(o,k){const j=k-o.n;return {x:o.x-Math.abs(j)*SPREAD_DX,y:o.y+j*SPREAD_DY,w:2,h:1};}
+function paintEnemy(o){
+ CF.shape(o.x,o.y,E_WINGS,o.hp>=2?5:2);
+ CF.shape(o.x,o.y,E_HULL,o.hp>=3?5:2);
+ CF.shape(o.x,o.y,E_NOSE,2);
+}
+function paintMissile(o){CF.rect(o.x,o.y,2,1,2);CF.pset(o.x+2,o.y,5);}
+
+const GAME={
+ setup(cf){
+  const vars={state:1,score:2,lives:1,rockets:1,fuel:1,slow:1,spread:1,clock:2,wave:1,inv:1,level:1,boost:1,chain:1,run:1};
+  for(let k=0;k<FX_SLOTS;k++){vars['fx'+k+'x']=1;vars['fx'+k+'y']=1;vars['fx'+k+'s']=1;vars['fx'+k+'t']=2;}
+  cf.declare(vars);
+  cf.mem.state=STATE.title;cf.mem.slow=255;cf.mem.level=1;
+  this.L=levelParams(1);this.waves=levelWaves(1);
+  cf.drawBackground(()=>{cf.rect(0,TOP-1,cf.W,1,1);cf.rect(0,BOTTOM+1,cf.W,1,5);});
+  this.player=null;this.rocket=null;this.boosting=false;this.inRun=false;this.flash=0;this.flashText='';this.lock=0;
+  this.endX=4;this.endY=29;
+ },
+ start(cf){const m=cf.mem;m.score=0;m.lives=3;m.spread=0;this.loadLevel(cf);},
+ loadLevel(cf){
+  for(const o of cf.objects.slice())cf.remove(o);
+  const m=cf.mem;
+  this.L=levelParams(m.level);this.waves=levelWaves(m.level);
+  m.state=STATE.intro;m.rockets=3;m.fuel=0;m.slow=255;m.clock=0;m.wave=0;m.inv=60;m.boost=0;m.chain=0;m.run=0;
+  for(let k=0;k<FX_SLOTS;k++)m['fx'+k+'t']=0;
+  this.player=null;this.rocket=null;this.boosting=false;this.inRun=false;this.flash=0;this.lock=0;
+  cf.beep(2,120);
+ },
+ beginPlay(cf){
+  const m=cf.mem;
+  m.state=STATE.play;m.clock=0;
+  this.player=cf.spawn({kind:'player',shape:SHIP,x:4,y:29,color:3});
+ },
+ finish(cf,state){
+  const p=this.player;
+  if(p){this.endX=p.x;this.endY=p.y;}
+  for(const o of cf.objects.slice())cf.remove(o);
+  this.player=null;this.rocket=null;this.boosting=false;this.inRun=false;this.lock=0;
+  const m=cf.mem;
+  m.state=state;m.slow=255;m.boost=0;m.run=0;m.clock=0;
+  for(let k=0;k<FX_SLOTS;k++)m['fx'+k+'t']=0;
+  if(state===STATE.clear){
+   m.score+=m.rockets*50+m.level*25;
+   if(m.level%5===0)m.lives=Math.min(MAX_LIVES,m.lives+1);
+   if(m.level>=LEVELS){m.state=STATE.win;cf.play(TUNE_GRAD);}
+   else cf.play(TUNE_CLEAR);
+  }else cf.play(TUNE_RIP);
+ },
+ count(cf,kind){return cf.objects.filter(o=>o.kind===kind).length;},
+ fxActive(cf){for(let k=0;k<FX_SLOTS;k++)if(cf.mem['fx'+k+'t'])return true;return false;},
+ showFlash(text){this.flashText=text;this.flash=90;},
+ runTarget(cf){return cf.mem.lives<MAX_LIVES?LIFE_KILLS:SPREAD_KILLS;},
+ spawnHostile(cf,kind,y){
+  if(this.count(cf,'enemy')+this.count(cf,'rock')>=MAX_HOSTILE)return false;
+  if(kind==='enemy'){
+   if(this.count(cf,'enemy')>=this.L.maxEnemies)return false;
+   const taken=cf.objects.filter(o=>o.kind==='enemy').map(o=>o.hold);
+   let hold=HOLD_MIN, best=-1;
+   for(let k=0;k<6;k++){
+    const h=Math.round(HOLD_MIN+Math.random()*(HOLD_MAX-HOLD_MIN));
+    const gap=taken.length?Math.min(...taken.map(t=>Math.abs(t-h))):99;
+    if(gap>best){best=gap;hold=h;}
+   }
+   const r=Math.random(), L=this.L;
+   const hp=r<L.armor3?3:r<L.armor3+L.armor2?2:1;
+   y=Math.min(y,BOTTOM-ENEMY.length+1);
+   return !!cf.spawn({kind,shape:ENEMY,paint:paintEnemy,x:cf.W,y,dx:-0.3*L.speed,hold,color:2,hp,maxHp:hp,cool:30+Math.random()*40,goal:y,retarget:30});
+  }
+  if(this.count(cf,'rock')>=MAX_ROCKS)return false;
+  const big=kind==='big';
+  const [shape,spd,hp,pts]=big?[BIG,0.32,this.L.bigHp,100]:ROCKS[Math.floor(Math.random()*ROCKS.length)];
+  if(big)y=Math.min(y,BOTTOM-shape.length+1);
+  return !!cf.spawn({kind:'rock',big,shape,x:cf.W,y,dx:-spd*this.L.speed*(0.9+Math.random()*0.25),dy:big?0:(Math.random()-.5)*0.3*this.L.speed,color:5,hp,pts});
+ },
+ spawnFx(cf,x,y,type,reach){
+  const m=cf.mem; let k=0, oldest=-1;
+  for(let j=0;j<FX_SLOTS;j++){const t=m['fx'+j+'t'];if(t===0){k=j;oldest=-2;break;}if(t>oldest){oldest=t;k=j;}}
+  m['fx'+k+'x']=Math.round(x);
+  m['fx'+k+'y']=Math.round(y);
+  m['fx'+k+'s']=(type<<6)|Math.min(63,reach);
+  m['fx'+k+'t']=1;
+ },
+ updateFx(cf,ts){
+  const m=cf.mem, caught=new Set(), step=Math.max(1,Math.round(ts*64));
+  for(let k=0;k<FX_SLOTS;k++){
+   const t=m['fx'+k+'t']; if(!t)continue;
+   const nt=t+step;
+   if(t<CHAIN_T&&nt>=CHAIN_T&&(m['fx'+k+'s']>>6)!==FX_PLAYER){
+    const r=m['fx'+k+'s']&63, cx=m['fx'+k+'x'], cy=m['fx'+k+'y'];
+    const blast={x:cx-r,y:cy-r,w:2*r+1,h:2*r+1};
+    for(const o of cf.objects)if(isHostile(o)&&cf.hit(blast,o))caught.add(o);
+   }
+   m['fx'+k+'t']=nt>=FX_DUR?0:nt;
+  }
+  for(const o of caught){if(cf.objects.includes(o))this.damage(cf,o,'chain');}
+ },
+ damage(cf,t,how){if(--t.hp<=0)this.kill(cf,t,how);else cf.beep(2,25);},
+ kill(cf,o,how){
+  const m=cf.mem;
+  cf.remove(o);
+  let pts=(o.kind==='enemy'?25*o.maxHp:o.pts)*(1+Math.floor((m.level-1)/5));
+  if(how==='rocket')pts*=2;
+  if(how==='chain'){m.chain=Math.min(9,m.chain+1);pts*=1+m.chain;}
+  else m.chain=0;
+  m.score+=pts;
+  this.spawnFx(cf,o.x+o.w/2,o.y+o.h/2,o.kind==='enemy'?FX_ENEMY:FX_ROCK,Math.ceil(Math.max(o.w,o.h)/2)+CHAIN_GAP);
+  cf.beep(how==='chain'?Math.min(3,1+m.chain):3,70);
+  if(o.kind==='enemy'&&this.inRun&&m.state===STATE.play&&this.lock===0){
+   m.run++;
+   if(m.run>=this.runTarget(cf)){
+    m.run=0;this.lock=BONUS_LOCK;
+    if(m.lives<MAX_LIVES){m.lives++;this.showFlash('+1');}
+    else if(m.spread<SPREAD_MAX){m.spread++;this.showFlash('V'+(2*m.spread+1));}
+    else {m.score+=500;this.showFlash('+500');}
+    cf.beep(3,350);
+   }
+  }
+ },
+ hurtPlayer(cf){
+  const m=cf.mem, p=this.player;
+  if(m.inv>0||m.state!==STATE.play)return;
+  m.lives--;m.run=0;
+  m.spread=Math.max(0,m.spread-1);
+  const cx=p.x+p.w/2, cy=p.y+p.h/2;
+  if(m.lives===0){
+   this.spawnFx(cf,cx,cy,FX_PLAYER,CHAIN_GAP+12);
+   m.state=STATE.dying;p.hidden=true;
+   if(this.rocket){cf.remove(this.rocket);this.rocket=null;}
+   for(const o of cf.objects.slice())if(o.kind==='shot')cf.remove(o);
+   cf.beep(1,1200);
+   return;
+  }
+  this.spawnFx(cf,cx,cy,FX_PLAYER,CHAIN_GAP+4);
+  m.inv=150;
+  cf.beep(1,250);
+ },
+ update(cf){
+  const m=cf.mem, i=cf.input;
+  if(m.state===STATE.title){
+   if(i.pressed.twistL)m.level=m.level<=1?LEVELS:m.level-1;
+   if(i.pressed.twistR)m.level=m.level>=LEVELS?1:m.level+1;
+   if(i.pressed.push)this.start(cf);
+   return;
+  }
+  if(m.state===STATE.intro){if(++m.clock>=120||(m.clock>20&&i.pressed.push))this.beginPlay(cf);return;}
+  if(m.state===STATE.clear){if(++m.clock>=150||(m.clock>40&&i.pressed.push)){m.level++;this.loadLevel(cf);}return;}
+  if(m.state===STATE.win){
+   m.clock=Math.min(65535,m.clock+1);
+   if(m.clock===W_DOCK)cf.play(TUNE_DOCK);
+   if(m.clock>W_PUSH&&i.pressed.push){m.state=STATE.title;m.level=1;}
+   return;
+  }
+  if(m.state===STATE.over){m.clock=Math.min(65535,m.clock+1);if(m.clock>40&&i.pressed.push){m.state=STATE.title;m.level=1;}return;}
+  const p=this.player, dying=m.state===STATE.dying;
+  if(this.flash>0)this.flash--;
+  if(this.lock>0)this.lock--;
+
+  if(dying)m.slow=Math.max(DEATH_SLOW*255,m.slow-24);
+  else if(this.rocket)m.slow=Math.max(SLOW*255,m.slow-(m.slow-SLOW*255)*0.25-1);
+  else m.slow=Math.min(255,m.slow+6);
+  const ts=m.slow/255;
+
+  const boosting=!dying&&!this.rocket&&i.held.right&&p.x>=HALF-p.w-0.5;
+  this.boosting=boosting;
+  this.inRun=boosting||(!dying&&!!this.rocket&&this.rocket.fromRun);
+  if(!this.inRun)m.run=0;
+  m.boost=boosting?Math.min(BOOST_MAX,m.boost+3):Math.max(0,m.boost-3);
+  const b=BASE+m.boost/100;
+
+  m.clock+=Math.floor(ts*4*b+Math.random());
+  const seconds=m.clock/480;
+
+  while(!dying&&m.wave<this.waves.length&&this.waves[m.wave][0]<=seconds){
+   const [,kind,y]=this.waves[m.wave];
+   if(!this.spawnHostile(cf,kind,y))break;
+   m.wave++;
+  }
+
+  let pvy=0;
+  if(dying){
+  }else if(this.rocket){
+   const r=this.rocket;
+   if(i.held.up)r.dy-=THRUST;
+   if(i.held.down)r.dy+=THRUST;
+   r.dy=clamp(r.dy,-ROCKET_DY,ROCKET_DY);
+   r.x+=ROCKET_DX;r.y+=r.dy;
+   if(r.y<TOP||r.y>BOTTOM-r.h+1){r.y=clamp(r.y,TOP,BOTTOM-r.h+1);r.dy=0;}
+   r.hidden=(m.fuel&4)===0&&m.fuel<45;
+   if(m.fuel%15===0)cf.beep(1,30);
+   m.fuel--;
+   let done=r.x>cf.W||m.fuel===0;
+   for(const o of cf.objects.slice()){
+    if(done)break;
+    if((isHostile(o)||o.kind==='eshot')&&cf.hit(r,o)){
+     if(o.kind==='eshot')cf.remove(o);else this.kill(cf,o,'rocket');
+     done=true;
+    }
+   }
+   if(done){cf.remove(r);this.rocket=null;}
+  }else{
+   const v=0.8*ts;
+   if(i.held.up){p.y-=v;pvy-=0.8;}
+   if(i.held.down){p.y+=v;pvy+=0.8;}
+   if(i.held.left)p.x-=v;
+   if(i.held.right)p.x+=v;
+   p.x=clamp(p.x,1,HALF-p.w);
+   p.y=clamp(p.y,TOP,BOTTOM-p.h+1);
+   if(i.pressed.push){
+    const n=m.spread;
+    const s=cf.spawn({kind:'shot',playerShot:true,hidden:true,x:p.x+5,y:p.y+NOSE,w:2,h:1,dx:2,dy:0,color:3,n,mask:(1<<(2*n+1))-1});
+    if(s){
+     for(let k=0;k<=2*n;k++){const q=pellet(s,k);if(q.y<TOP||q.y>BOTTOM)s.mask&=~(1<<k);}
+     cf.beep(2,35);
+    }
+   }
+   if(i.pressed.pull&&m.rockets>0&&m.slow>200){
+    const r=cf.spawn({kind:'rocket',x:p.x+5,y:p.y+NOSE,w:4,h:1,dx:ROCKET_DX,dy:0,color:3,fromRun:boosting});
+    if(r){this.rocket=r;m.rockets--;m.fuel=FUEL;cf.beep(1,200);}
+   }
+  }
+
+  if(!dying){
+   if(m.inv>0)m.inv--;
+   p.hidden=m.inv>100||(m.inv>0&&(m.inv&8)===0);
+  }
+
+  for(let s=0;s<SUB;s++)this.worldStep(cf,ts/SUB,b,pvy);
+  this.updateFx(cf,ts);
+
+  if(m.state===STATE.dying){if(!this.fxActive(cf))this.finish(cf,STATE.over);return;}
+  if(m.wave>=this.waves.length&&!this.rocket&&!this.fxActive(cf)&&!cf.objects.some(o=>isHostile(o)||o.kind==='eshot'))this.finish(cf,STATE.clear);
+ },
+ worldStep(cf,dt,b,pvy){
+  const m=cf.mem, p=this.player, py=p.y+NOSE;
+  for(const o of cf.objects.slice()){
+   if(!cf.objects.includes(o))continue;
+   if(o.kind==='shot'){
+    o.x+=o.dx*dt;
+    for(let k=0;k<=2*o.n;k++){
+     if(!(o.mask&(1<<k)))continue;
+     const q=pellet(o,k);
+     for(const t of cf.objects.slice()){
+      if(isHostile(t)&&cf.hit(q,t)){o.mask&=~(1<<k);this.damage(cf,t,'shot');break;}
+     }
+    }
+    if(!o.mask||o.x-o.n*SPREAD_DX>cf.W)cf.remove(o);
+   }else if(o.kind==='rock'){
+    o.x+=o.dx*dt*b;o.y+=o.dy*dt;
+    if(o.y<=TOP||o.y+o.h>BOTTOM+1)o.dy=-o.dy;
+    if(o.x+o.w<0)cf.remove(o);
+   }else if(o.kind==='enemy'){
+    if(o.x>o.hold)o.x=Math.max(o.hold,o.x+o.dx*dt*b);
+    o.retarget-=dt;
+    if(o.retarget<=0){
+     const L=this.L;
+     let g=py-NOSE+pvy*30*L.lead+(Math.random()*2-1)*L.aimErr;
+     if(Math.random()<L.trap)g+=(Math.random()<.5?-1:1)*8;
+     o.goal=clamp(g,TOP,BOTTOM-o.h+1);
+     o.retarget=(35+Math.random()*55)*(1.2-0.5*L.lead);
+    }
+    const dy=o.goal-o.y;
+    o.y+=Math.sign(dy)*Math.min(Math.abs(dy),this.L.track*dt);
+    o.cool-=dt;
+    if(o.cool<=0&&o.x<cf.W-6&&o.x>p.x+10&&this.count(cf,'eshot')===0){
+     const L=this.L;
+     if(o.armed===undefined)o.armed=Math.random()<MISSILE_CHANCE[m.spread];
+     let shot=null;
+     if(o.armed){
+      shot=cf.spawn({kind:'eshot',homing:true,paint:paintMissile,x:o.x-3,y:o.y+NOSE,w:3,h:1,dx:-L.shotSpeed*MISSILE_SPEED,dy:0,color:2});
+      if(shot)cf.beep(2,90);
+     }else if(Math.abs((o.y+NOSE)-py)<=L.window){
+      shot=cf.spawn({kind:'eshot',x:o.x-2,y:o.y+NOSE,w:2,h:1,dx:-L.shotSpeed,dy:0,color:2});
+      if(shot)cf.beep(1,40);
+     }
+     if(shot){o.cool=L.cool+Math.random()*L.cool;o.armed=undefined;}
+    }
+   }else if(o.kind==='eshot'){
+    if(o.homing){
+     if(o.x>p.x+6)o.dy=clamp(o.dy+Math.sign(py-o.y)*MISSILE_TURN*dt,-MISSILE_DY,MISSILE_DY);
+     o.y=clamp(o.y+o.dy*dt,TOP,BOTTOM);
+    }
+    o.x+=o.dx*dt*b;
+    if(o.x+o.w<0)cf.remove(o);
+   }
+  }
+  for(const o of cf.objects.slice()){
+   if(m.state!==STATE.play||m.inv>0)break;
+   if((isHostile(o)||o.kind==='eshot')&&cf.hit(p,o)){
+    if(o.kind!=='rock')cf.remove(o);
+    this.hurtPlayer(cf);
+   }
+  }
+ },
+ // ---- Ending: the mothership arrives, you dock, it jumps away, then the graduation screen.
+ drawEnding(cf){
+  const m=cf.mem, t=m.clock, center=(s,y,c,sc=1)=>cf.text(s,Math.round((cf.W-cf.textWidth(s,sc))/2),y,c,sc);
+  if(t<W_GONE){
+   const fly=t<W_LEAVE?1:1+(t-W_LEAVE)/12;
+   for(const [sx,sy,d] of STARS){
+    const x=((sx-t*d*fly/20)%cf.W+cf.W)%cf.W;
+    cf.rect(x,sy,1+Math.round((fly-1)*d*0.6),1,5);
+   }
+   const leave=t>W_LEAVE?Math.pow((t-W_LEAVE)/(W_GONE-W_LEAVE),2)*80:0;
+   const mx=Math.round(cf.W-(cf.W-70)*ease(t/W_ARRIVE)+leave);
+   const docked=t>=W_DOCK;
+   if(!docked){
+    const k=ease((t-W_ARRIVE)/(W_DOCK-W_ARRIVE-10));
+    cf.shape(this.endX+(mx+3-this.endX)*k,this.endY+(MY+4-this.endY)*k,SHIP,3);
+   }
+   cf.shape(mx,MY,docked?MOTHER_SHUT:MOTHER,5);
+   const blink=(t>>4)&1;
+   for(const lx of [9,13,17])cf.pset(mx+lx,MY+1,blink?2:5);
+   if(docked&&t<W_LEAVE&&(t>>3)&1)cf.pset(mx+2,MY+6,3);
+   return;
+  }
+  center('TRAINING',12,1,2);
+  center('COMPLETE',25,1,2);
+  center('GREAT WORK!',39,3);
+  if(t>W_PUSH)center('PUSH SPACE BAR',48,1);
+ },
+ draw(cf){
+  const m=cf.mem, center=(s,y,c,sc=1)=>cf.text(s,Math.round((cf.W-cf.textWidth(s,sc))/2),y,c,sc);
+  cf.text(String(m.score).padStart(4,'0'),1,1,1);
+  const lv='LEVEL '+String(m.level).padStart(2,'0');
+  if(m.state===STATE.title){center('SPACE CADET',16,1);center(lv,28,3);center('PRESS SPACE BAR TO START',40,1);return;}
+  if(m.state===STATE.intro){center(lv,24,3);center('GET READY',33,1);return;}
+  if(m.state===STATE.over){center('GAME OVER',11,1,2);center('SCORE '+String(m.score).padStart(4,'0'),25,1);center(lv,33,3);center('PUSH SPACE BAR',44,1);return;}
+  if(m.state===STATE.clear){center(lv,18,3);center('CLEAR',27,1);center('PUSH',38,1);return;}
+  if(m.state===STATE.win){this.drawEnding(cf);return;}
+
+  const e=(m.slow/255)*(BASE+m.boost/100);
+  for(const [sx,sy,d] of STARS){
+   const x=((sx-m.clock*d/20)%cf.W+cf.W)%cf.W;
+   const len=1+Math.round(Math.max(0,e-1)*d*0.75);
+   cf.rect(x,sy,len,1,5);
+  }
+  for(const o of cf.objects)if(o.kind==='shot')for(let k=0;k<=2*o.n;k++)if(o.mask&(1<<k)){const q=pellet(o,k);cf.rect(q.x,q.y,2,1,3);}
+  for(let k=0;k<FX_SLOTS;k++){
+   const t=m['fx'+k+'t']; if(!t)continue;
+   const p=t/FX_DUR, s=m['fx'+k+'s'], type=s>>6, size=(s&63)-CHAIN_GAP;
+   const cx=m['fx'+k+'x']-(type===FX_PLAYER?0:p*6), cy=m['fx'+k+'y'];
+   if(p<0.25)cf.rect(cx-1,cy-1,3,3,2);
+   if(p>0.8&&(t>>5)&1)continue;
+   const rad=1+p*(size+4), c=[5,2,3][type], n=type===FX_PLAYER?12:8;
+   for(let a=0;a<n;a++){
+    const ang=a*2*Math.PI/n+(type===FX_ROCK?0.4:0);
+    const y=cy+Math.sin(ang)*rad*0.8;
+    if(y>=TOP&&y<=BOTTOM)cf.pset(cx+Math.cos(ang)*rad,y,c);
+   }
+  }
+  for(let k=0;k<m.rockets;k++)cf.rect(24+k*5,3,4,1,3);
+  if(this.rocket)cf.rect(46,3,Math.ceil(m.fuel/FUEL*24),1,3);
+  if(this.flash>0)cf.text(this.flashText,72,1,(this.flash>>3)&1?3:1);
+  else if(this.inRun){
+   cf.text('>>',74,1,3);
+   for(let k=0;k<m.run;k++)cf.rect(74+k*3,6,2,1,3);
+  }
+  for(let k=0;k<m.lives;k++)cf.shape(87+k*4,1,LIFE,3);
+ }
+};
+
+/* ============================================================================
+   CONSOLE: loop and input.
+   ========================================================================== */
+(()=>{
+ const scr=document.getElementById('screen'), sctx=scr.getContext('2d');
+ const img=sctx.createImageData(CF.W,CF.H);
+ const $=id=>document.getElementById(id);
+ const btnHold=$('btnHold');
+ let hold=false;
+
+ function reset(){CF.resetKit();for(const k in CF.input.held){CF.input.held[k]=false;CF.input.pressed[k]=false;}setHold(false);try{GAME.setup(CF);}catch(e){CF.warn('setup error: '+e.message);}}
+ function setHold(v){hold=v;btnHold.classList.toggle('on',hold);btnHold.setAttribute('aria-pressed',String(hold));}
+
+ window.addEventListener('keydown',e=>{
+  CF.unlockAudio();
+  const k=CF.KEYS[e.code];
+  if(k){e.preventDefault();if(!e.repeat&&!hold){CF.input.pressed[k]=true;}CF.input.held[k]=true;return;}
+  if(e.repeat)return;
+  if(e.code==='KeyP')setHold(!hold);
+  else if(e.code==='KeyR')reset();
+ });
+ window.addEventListener('keyup',e=>{const k=CF.KEYS[e.code];if(k)CF.input.held[k]=false;});
+ window.addEventListener('blur',()=>{for(const k in CF.input.held)CF.input.held[k]=false;});
+ $('btnReset').addEventListener('click',()=>{CF.unlockAudio();reset();});
+ btnHold.addEventListener('click',()=>{CF.unlockAudio();setHold(!hold);});
+
+ const DT=1000/60; let prev=performance.now(), acc=0;
+ function frame(now){
+  acc+=Math.min(250,Math.max(0,now-prev))*CF.speed();prev=now;
+  while(acc>=DT){
+   if(!hold){try{GAME.update(CF);}catch(e){CF.warn('update error: '+e.message);}}
+   for(const k in CF.input.pressed)CF.input.pressed[k]=false;
+   acc-=DT;
+  }
+  CF.beginFrame();
+  try{GAME.draw?.(CF);}catch(e){CF.warn('draw error: '+e.message);}
+  CF.endFrame(img);
+  sctx.putImageData(img,0,0);
+  requestAnimationFrame(frame);
+ }
+ reset();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
